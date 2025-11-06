@@ -76,10 +76,10 @@ class ChatController(
                 if (assistantMessage != null) {
                     model.addMessage(assistantMessage)
                 } else {
-                    model.addMessage(Message("assistant", "Erreur"))
+                    model.addMessage(Message("assistant", "Erreur : AssistantMessageNull"))
                 }
             } catch (e: Exception) {
-                model.addMessage(Message("assistant", "Erreur"))
+                model.addMessage(Message("assistant", "Erreur : " + e.message))
             } finally {
                 model.setLoading(false)
             }
